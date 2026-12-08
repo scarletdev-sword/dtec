@@ -32,7 +32,7 @@ placeId = 74507545904779,
 game = "Drill to Earth's Core",
 discord = "https://discord.gg/wQRybxxHdX",
 site = "https://klze-hub.pages.dev",
-version = "1.1.52",
+version = "1.1.54",
 obsidian = "https://raw.githubusercontent.com/deividcomsono/Obsidian/main/",
 }
 local Players = game:GetService("Players")
@@ -281,7 +281,6 @@ local CHEST_CATALOG = {
 { label = "Golden Chest", canon = "gold" },
 { label = "Diamond Chest", canon = "diamond" },
 { label = "Void Chest", canon = "void" },
-{ label = "Phoenix Chest", canon = "phoenix" },
 { label = "Core Chest", canon = "core" },
 { label = "Mimic", canon = "mimic" },
 }
@@ -309,8 +308,6 @@ diamond = "diamond",
 diamondchest = "diamond",
 void = "void",
 voidchest = "void",
-phoenix = "phoenix",
-phoenixchest = "phoenix",
 core = "core",
 cores = "core",
 corechest = "core",
@@ -6549,6 +6546,15 @@ if allowMove == false or dist > 400 or not S.isSaneWorldPos(pos) or Autofarm._st
 S._lastStore.why = "too far (" .. math.floor(dist) .. " studs)"
 return false
 end
+-- The farm's own cruise/tween loop sets root.CFrame every Heartbeat frame
+-- while it owns Autofarm.moving; fighting it here always loses (our move
+-- gets overwritten on the very next frame), which is why this failed almost
+-- every time while an active farm run was moving the character. Wait for a
+-- real gap instead of racing it.
+if Autofarm.moving == true then
+S._lastStore.why = "farm actively moving, retry next pass"
+return false
+end
 origin = root.CFrame
 Autofarm._storeMoving = true
 -- The autofarm hover loop re-centers the character on the hold position
@@ -8135,7 +8141,6 @@ end
 return S.hasScrapVoidPickaxe()
 end
 local SCRAP_CHEST_TIER = {
-Phoenix = 110,
 Void = 100,
 Diamond = 90,
 Gold = 80,
@@ -8148,7 +8153,6 @@ Free = 30,
 TutorialCommon = 20,
 }
 local SCRAP_CHEST_ORDER = {
-"Phoenix",
 "Void",
 "Diamond",
 "Gold",
