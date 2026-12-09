@@ -32,7 +32,7 @@ placeId = 74507545904779,
 game = "Drill to Earth's Core",
 discord = "https://discord.gg/wQRybxxHdX",
 site = "https://klze-hub.pages.dev",
-version = "1.1.54",
+version = "1.1.53",
 obsidian = "https://raw.githubusercontent.com/deividcomsono/Obsidian/main/",
 }
 local Players = game:GetService("Players")
@@ -6544,15 +6544,6 @@ S._lastStore.dist = math.floor(dist)
 if dist > 9 then
 if allowMove == false or dist > 400 or not S.isSaneWorldPos(pos) or Autofarm._storeMoving then
 S._lastStore.why = "too far (" .. math.floor(dist) .. " studs)"
-return false
-end
--- The farm's own cruise/tween loop sets root.CFrame every Heartbeat frame
--- while it owns Autofarm.moving; fighting it here always loses (our move
--- gets overwritten on the very next frame), which is why this failed almost
--- every time while an active farm run was moving the character. Wait for a
--- real gap instead of racing it.
-if Autofarm.moving == true then
-S._lastStore.why = "farm actively moving, retry next pass"
 return false
 end
 origin = root.CFrame
