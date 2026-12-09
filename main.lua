@@ -32,7 +32,7 @@ placeId = 74507545904779,
 game = "Drill to Earth's Core",
 discord = "https://discord.gg/wQRybxxHdX",
 site = "https://klze-hub.pages.dev",
-version = "1.1.52",
+version = "1.1.57",
 obsidian = "https://raw.githubusercontent.com/deividcomsono/Obsidian/main/",
 }
 local Players = game:GetService("Players")
@@ -6541,12 +6541,23 @@ local root = S.getRoot()
 local pos = S.getItemPosition(top)
 local origin
 local pausedHover = false
+local prevGatePinY = Autofarm._gatePinY
+local setGatePinY = false
 if root and typeof(pos) == "Vector3" then
 local dist = (root.Position - pos).Magnitude
 S._lastStore.dist = math.floor(dist)
 if dist > 9 then
 if allowMove == false or dist > 400 or not S.isSaneWorldPos(pos) or Autofarm._storeMoving then
 S._lastStore.why = "too far (" .. math.floor(dist) .. " studs)"
+return false
+end
+-- The farm's own cruise/tween loop sets root.CFrame every Heartbeat frame
+-- while it owns Autofarm.moving; fighting it here always loses (our move
+-- gets overwritten on the very next frame), which is why this failed almost
+-- every time while an active farm run was moving the character. Wait for a
+-- real gap instead of racing it.
+if Autofarm.moving == true then
+S._lastStore.why = "farm actively moving, retry next pass"
 return false
 end
 origin = root.CFrame
@@ -6558,6 +6569,16 @@ Autofarm._storeMoving = true
 if Autofarm.enabled and not Autofarm.moving then
 pausedHover = true
 Autofarm.moving = true
+end
+-- A SEPARATE anti-fall safety loop keeps the character from dropping below
+-- the farm's normal hover height (~70 studs). It checks Autofarm._gatePinY
+-- FIRST before falling back to that hover height, so without this, it kept
+-- yanking the character back up mid-walk whenever an item sat at ground
+-- level (almost always far below hover altitude) - a height mismatch, not
+-- a horizontal one, which is exactly why this failed so often.
+if Autofarm._gatePinY == nil then
+setGatePinY = true
+Autofarm._gatePinY = pos.Y + 2.5
 end
 root.AssemblyLinearVelocity = Vector3.zero
 root.CFrame = CFrame.new(pos + Vector3.new(0, 2.5, 0))
@@ -6574,6 +6595,9 @@ end
 Autofarm._storeMoving = false
 if pausedHover then
 Autofarm.moving = false
+end
+if setGatePinY then
+Autofarm._gatePinY = prevGatePinY
 end
 end
 S._lastStore.ok = result
@@ -8135,7 +8159,6 @@ end
 return S.hasScrapVoidPickaxe()
 end
 local SCRAP_CHEST_TIER = {
-Phoenix = 110,
 Void = 100,
 Diamond = 90,
 Gold = 80,
@@ -8148,7 +8171,6 @@ Free = 30,
 TutorialCommon = 20,
 }
 local SCRAP_CHEST_ORDER = {
-"Phoenix",
 "Void",
 "Diamond",
 "Gold",
@@ -19386,6 +19408,7 @@ return a + (b - a) * alpha
 end
 function S.clearEspVisuals()
 State.espRunning = false
+State.espGen = (State.espGen or 0) + 1
 if State.espHighlightFolder then
 State.espHighlightFolder:Destroy()
 State.espHighlightFolder = nil
@@ -19652,11 +19675,13 @@ State.espLootBoxes = {}
 State.espLabels = {}
 State.espTracerTargets = {}
 State.espRunning = true
+State.espGen = (State.espGen or 0) + 1
+local myEspGen = State.espGen
 if Esp.tracers then
 S.startEspTracerLoop()
 end
 task.spawn(function()
-while State.espRunning and S.espIsActive() do
+while State.espGen == myEspGen and S.espIsActive() do
 local wanted = {}
 if Esp.lootEnabled then
 for _, entry in ipairs(S.collectEspLootTargets()) do
