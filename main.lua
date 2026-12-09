@@ -32,7 +32,7 @@ placeId = 74507545904779,
 game = "Drill to Earth's Core",
 discord = "https://discord.gg/wQRybxxHdX",
 site = "https://klze-hub.pages.dev",
-version = "1.1.53",
+version = "1.1.52",
 obsidian = "https://raw.githubusercontent.com/deividcomsono/Obsidian/main/",
 }
 local Players = game:GetService("Players")
@@ -281,6 +281,7 @@ local CHEST_CATALOG = {
 { label = "Golden Chest", canon = "gold" },
 { label = "Diamond Chest", canon = "diamond" },
 { label = "Void Chest", canon = "void" },
+{ label = "Phoenix Chest", canon = "phoenix" },
 { label = "Core Chest", canon = "core" },
 { label = "Mimic", canon = "mimic" },
 }
@@ -308,6 +309,8 @@ diamond = "diamond",
 diamondchest = "diamond",
 void = "void",
 voidchest = "void",
+phoenix = "phoenix",
+phoenixchest = "phoenix",
 core = "core",
 cores = "core",
 corechest = "core",
@@ -8132,6 +8135,7 @@ end
 return S.hasScrapVoidPickaxe()
 end
 local SCRAP_CHEST_TIER = {
+Phoenix = 110,
 Void = 100,
 Diamond = 90,
 Gold = 80,
@@ -8144,6 +8148,7 @@ Free = 30,
 TutorialCommon = 20,
 }
 local SCRAP_CHEST_ORDER = {
+"Phoenix",
 "Void",
 "Diamond",
 "Gold",
