@@ -32,7 +32,7 @@ placeId = 74507545904779,
 game = "Drill to Earth's Core",
 discord = "https://discord.gg/wQRybxxHdX",
 site = "https://klze-hub.pages.dev",
-version = "1.1.57",
+version = "1.1.58",
 obsidian = "https://raw.githubusercontent.com/deividcomsono/Obsidian/main/",
 }
 local Players = game:GetService("Players")
@@ -225,6 +225,7 @@ _miningBusySince = nil,
 _busySince = nil,
 _cycleGen = 0,
 _cycleAbort = false,
+_pickupBreak = false, -- aggressive sword/pickaxe pickup: farm yields movement while true
 autoUnloadFuelLock = false,
 }
 local FollowPlatform = {
@@ -252,6 +253,8 @@ triedAt = {},
 preferSet = "Best (auto)",
 dropWorse = false, -- drop pickaxes/swords worse than the one currently equipped
 _dropAt = 0,
+aggressivePickup = false, -- pause the farm run to walk fully to a sword/pickaxe upgrade
+_aggressiveAt = 0,
 }
 local GEAR_SETS = {
 ["King Set"] = { keys = { "excalibur", "kingslayer", "kings", "king" }, exclude = { "goblin" } },
@@ -11813,6 +11816,84 @@ end
 return dropped
 end
 
+-- ========== AGGRESSIVE SWORD/PICKAXE PICKUP (pauses the farm run) ==========
+-- Finds the single best Sword/Pickaxe upgrade within range, tells the farm's
+-- own movement loop to yield (Autofarm._pickupBreak), waits for it to
+-- actually go idle, then uses the same hardened walk-and-verify pipeline
+-- (height-aware, retrying, farm-aware) as the regular pass - just without
+-- that pipeline's own "bail if the farm is driving" rule, since here we are
+-- the ones making the farm stop first.
+function S.findBestWorldToolCandidate()
+local root = S.getRoot()
+if not root then
+return nil
+end
+local best, bestScore
+pcall(function()
+S.forEachWorldLootItem(function(item)
+if not S.shouldAutoEquipWorldItem(item) then
+return
+end
+local category = S.getGearItemCategory(item)
+if category ~= "Pickaxe" and category ~= "Sword" then
+return
+end
+if not S.gearCategoryEnabled(category) then
+return
+end
+local pos = S.getItemPosition(item)
+if not pos then
+return
+end
+local dist = (root.Position - pos).Magnitude
+if dist > GEAR_EQUIP_MAX_STUDS then
+return
+end
+local score = S.getWorldGearScore(item)
+if not best or score > bestScore then
+best, bestScore = item, score
+end
+end)
+end)
+return best
+end
+
+function S.runAggressiveToolPickup()
+if not GearEquip.enabled or not GearEquip.aggressivePickup or GearEquip.busy or Combat.busy then
+return false
+end
+if Autofarm.miningBusy or Autofarm._pickupBreak then
+return false
+end
+if tick() - (GearEquip._aggressiveAt or 0) < 15 then
+return false
+end
+local item = S.findBestWorldToolCandidate()
+if not item then
+return false
+end
+GearEquip._aggressiveAt = tick()
+GearEquip.busy = true
+Autofarm._pickupBreak = true
+
+-- Give the farm's own tween loop one frame to notice and stop; it sets
+-- Autofarm.moving = false the instant it exits, so this is normally almost
+-- immediate, but it's capped so a stuck state can never hang this forever.
+local waitUntil = tick() + 3
+while Autofarm.moving == true and tick() < waitUntil do
+task.wait(0.05)
+end
+
+local ok = false
+pcall(function()
+ok = S.equipWorldGearItem(item)
+end)
+
+Autofarm._pickupBreak = false
+GearEquip.busy = false
+return ok
+end
+
 function S.runAutoEquipBestPass()
 if not GearEquip.enabled or GearEquip.busy then
 return 0
@@ -11932,6 +12013,11 @@ if not GearEquip.enabled or GearEquip.busy or Autofarm.miningBusy then
 return
 end
 maybeDropWorse()
+if GearEquip.aggressivePickup then
+task.spawn(function()
+S.safe("aggressivePickup", S.runAggressiveToolPickup)
+end)
+end
 local gap = (Autofarm.enabled and Autofarm.autoEquipBest) and 0.4 or 2
 if tick() - lastTick < gap then
 return
@@ -15635,6 +15721,11 @@ end
 if Autofarm.enabled then
 S.lockAutofarmHover(true)
 end
+-- Aggressive sword/pickaxe pickup: don't start a new movement segment while
+-- the farm is supposed to be paused for it.
+while Autofarm._pickupBreak and Autofarm.enabled do
+task.wait(0.1)
+end
 S.cancelAutofarmTween()
 S.ensureAutofarmOrigin(false)
 local from = Autofarm.distance or 0
@@ -15655,7 +15746,7 @@ Autofarm.moving = true
 S.setAutofarmPlatformStand(true)
 root.Anchored = false
 local deadline = os.clock() + math.clamp(travel / math.max(speed, 80) + 1.2, 2, 8)
-while Autofarm.enabled and not S.autofarmCycleShouldAbort() do
+while Autofarm.enabled and not S.autofarmCycleShouldAbort() and not Autofarm._pickupBreak do
 if os.clock() >= deadline then
 S.farmLog("tween timeout", string.format("%.0f→%.0f", current, goal))
 break
@@ -23227,6 +23318,17 @@ GearEquip.preferSet = choice
 GearEquip.slotBest = {}
 GearEquip.triedAt = {}
 S.notify("Equip Best", "Set preference: " .. choice, 4)
+end,
+})
+FarmTab:CreateToggle({
+Name = "Aggressive Pickup (pauses farm run)",
+CurrentValue = GearEquip.aggressivePickup == true,
+Flag = "terra_gear_aggressive_pickup",
+Callback = function(value)
+GearEquip.aggressivePickup = value == true
+if not value then
+Autofarm._pickupBreak = false
+end
 end,
 })
 FarmTab:CreateToggle({
