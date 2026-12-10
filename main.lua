@@ -32,7 +32,7 @@ placeId = 74507545904779,
 game = "Drill to Earth's Core",
 discord = "https://discord.gg/wQRybxxHdX",
 site = "https://klze-hub.pages.dev",
-version = "1.1.58",
+version = "1.1.59",
 obsidian = "https://raw.githubusercontent.com/deividcomsono/Obsidian/main/",
 }
 local Players = game:GetService("Players")
@@ -23326,7 +23326,32 @@ CurrentValue = GearEquip.aggressivePickup == true,
 Flag = "terra_gear_aggressive_pickup",
 Callback = function(value)
 GearEquip.aggressivePickup = value == true
-if not value then
+if value then
+-- This toggle only checked GearEquip.enabled, it never turned it on
+-- itself - so it silently did nothing unless "Auto Equip Best" was
+-- ALSO separately switched on. Make it work standing alone.
+if not GearEquip.enabled then
+GearEquip.categories = { "Pickaxe", "Sword" }
+GearEquip.enabled = true
+elseif type(GearEquip.categories) ~= "table" then
+GearEquip.categories = { "Pickaxe", "Sword" }
+else
+local hasPick, hasSword = false, false
+for _, c in ipairs(GearEquip.categories) do
+if c == "Pickaxe" then
+hasPick = true
+elseif c == "Sword" then
+hasSword = true
+end
+end
+if not hasPick then
+table.insert(GearEquip.categories, "Pickaxe")
+end
+if not hasSword then
+table.insert(GearEquip.categories, "Sword")
+end
+end
+else
 Autofarm._pickupBreak = false
 end
 end,
