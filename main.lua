@@ -32,7 +32,7 @@ placeId = 74507545904779,
 game = "Drill to Earth's Core",
 discord = "https://discord.gg/wQRybxxHdX",
 site = "https://klze-hub.pages.dev",
-version = "1.1.60",
+version = "1.1.61",
 obsidian = "https://raw.githubusercontent.com/deividcomsono/Obsidian/main/",
 }
 local Players = game:GetService("Players")
@@ -6550,7 +6550,8 @@ if root and typeof(pos) == "Vector3" then
 local dist = (root.Position - pos).Magnitude
 S._lastStore.dist = math.floor(dist)
 if dist > 9 then
-if allowMove == false or dist > 400 or not S.isSaneWorldPos(pos) or Autofarm._storeMoving then
+local maxWalkDist = Autofarm._aggressiveWalk and GEAR_EQUIP_MAX_STUDS or 400
+if allowMove == false or dist > maxWalkDist or not S.isSaneWorldPos(pos) or Autofarm._storeMoving then
 S._lastStore.why = "too far (" .. math.floor(dist) .. " studs)"
 return false
 end
@@ -11594,8 +11595,14 @@ Services.InteractionService:Interact(item)
 end) or ok
 end
 if category ~= "Armor" and item:IsA("Tool") and Services.ToolService then
+-- EquipTool silently does nothing for a Tool still sitting in the world
+-- (it must already be in Backpack/Character). Blindly reporting ok=true
+-- here regardless of whether anything actually happened was lying about
+-- success whenever the real storeWorldItem/Pickup attempt below failed -
+-- nothing ever reset ok back to false, so a genuine "too far" failure
+-- still came back reported as "picked up".
 S.callEquipTool(item)
-ok = true
+ok = S.getEquippedTool() == item
 end
 task.wait(0.12)
 if Services.CarryInventoryService and item.Parent and ((itemsFolder and item:IsDescendantOf(itemsFolder)) or dungeonTagged) then
@@ -11908,9 +11915,11 @@ end
 local farmYielded = Autofarm.moving ~= true
 
 local ok = false
+Autofarm._aggressiveWalk = true
 pcall(function()
 ok = S.equipWorldGearItem(item)
 end)
+Autofarm._aggressiveWalk = false
 
 Autofarm._pickupBreak = false
 GearEquip.busy = false
