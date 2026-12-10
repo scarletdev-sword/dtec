@@ -32,7 +32,7 @@ placeId = 74507545904779,
 game = "Drill to Earth's Core",
 discord = "https://discord.gg/wQRybxxHdX",
 site = "https://klze-hub.pages.dev",
-version = "1.1.59",
+version = "1.1.60",
 obsidian = "https://raw.githubusercontent.com/deividcomsono/Obsidian/main/",
 }
 local Players = game:GetService("Players")
@@ -11858,23 +11858,45 @@ end)
 return best
 end
 
-function S.runAggressiveToolPickup()
-if not GearEquip.enabled or not GearEquip.aggressivePickup or GearEquip.busy or Combat.busy then
+function S.runAggressiveToolPickup(verbose)
+local function stop(reason)
+if verbose then
+S.notify("Aggressive Pickup", reason, 6)
+end
 return false
 end
-if Autofarm.miningBusy or Autofarm._pickupBreak then
-return false
+if not GearEquip.enabled then
+return stop("GearEquip not enabled")
 end
-if tick() - (GearEquip._aggressiveAt or 0) < 15 then
-return false
+if not GearEquip.aggressivePickup then
+return stop("toggle is off")
+end
+if GearEquip.busy then
+return stop("busy with another equip pass")
+end
+if Combat.busy then
+return stop("combat busy")
+end
+if Autofarm.miningBusy then
+return stop("mining busy")
+end
+if Autofarm._pickupBreak then
+return stop("already mid-pickup")
+end
+if not verbose and tick() - (GearEquip._aggressiveAt or 0) < 15 then
+return stop("on cooldown")
 end
 local item = S.findBestWorldToolCandidate()
 if not item then
-return false
+return stop("no sword/pickaxe upgrade found in range (" .. GEAR_EQUIP_MAX_STUDS .. " studs)")
 end
+
 GearEquip._aggressiveAt = tick()
 GearEquip.busy = true
 Autofarm._pickupBreak = true
+if verbose then
+S.notify("Aggressive Pickup", "Target: " .. item.Name .. " - pausing farm", 4)
+end
 
 -- Give the farm's own tween loop one frame to notice and stop; it sets
 -- Autofarm.moving = false the instant it exits, so this is normally almost
@@ -11883,6 +11905,7 @@ local waitUntil = tick() + 3
 while Autofarm.moving == true and tick() < waitUntil do
 task.wait(0.05)
 end
+local farmYielded = Autofarm.moving ~= true
 
 local ok = false
 pcall(function()
@@ -11891,6 +11914,18 @@ end)
 
 Autofarm._pickupBreak = false
 GearEquip.busy = false
+if verbose then
+S.notify(
+"Aggressive Pickup",
+("%s: %s (farm yielded: %s, last store: %s)"):format(
+item.Name,
+ok and "picked up" or "FAILED",
+tostring(farmYielded),
+tostring(S._lastStore and S._lastStore.why or "n/a")
+),
+8
+)
+end
 return ok
 end
 
@@ -23354,6 +23389,17 @@ end
 else
 Autofarm._pickupBreak = false
 end
+end,
+})
+FarmTab:CreateButton({
+Name = "Test Aggressive Pickup Now",
+Callback = function()
+S.safe("aggressivePickupTest", function()
+local wasOn = GearEquip.aggressivePickup
+GearEquip.aggressivePickup = true
+S.runAggressiveToolPickup(true)
+GearEquip.aggressivePickup = wasOn
+end)
 end,
 })
 FarmTab:CreateToggle({
