@@ -32,7 +32,7 @@ placeId = 74507545904779,
 game = "Drill to Earth's Core",
 discord = "https://discord.gg/wQRybxxHdX",
 site = "https://klze-hub.pages.dev",
-version = "1.1.61",
+version = "1.1.63",
 obsidian = "https://raw.githubusercontent.com/deividcomsono/Obsidian/main/",
 }
 local Players = game:GetService("Players")
@@ -255,6 +255,7 @@ dropWorse = false, -- drop pickaxes/swords worse than the one currently equipped
 _dropAt = 0,
 aggressivePickup = false, -- pause the farm run to walk fully to a sword/pickaxe upgrade
 _aggressiveAt = 0,
+_aggressiveScanAt = 0,
 }
 local GEAR_SETS = {
 ["King Set"] = { keys = { "excalibur", "kingslayer", "kings", "king" }, exclude = { "goblin" } },
@@ -274,7 +275,7 @@ fpsSaver = false,
 fpsSaved = nil,
 }
 local GEAR_EQUIP_OPTIONS = { "Pickaxe", "Sword", "Armor" }
-local GEAR_EQUIP_MAX_STUDS = 3000
+local GEAR_EQUIP_MAX_STUDS = 8000
 local CHEST_CATALOG = {
 { label = "Free Chest", canon = "free" },
 { label = "Tutorial Chest", canon = "tutorialcommon" },
@@ -11893,6 +11894,10 @@ end
 if not verbose and tick() - (GearEquip._aggressiveAt or 0) < 15 then
 return stop("on cooldown")
 end
+if not verbose and tick() - (GearEquip._aggressiveScanAt or 0) < 2 then
+return stop("scan throttled")
+end
+GearEquip._aggressiveScanAt = tick()
 local item = S.findBestWorldToolCandidate()
 if not item then
 return stop("no sword/pickaxe upgrade found in range (" .. GEAR_EQUIP_MAX_STUDS .. " studs)")
@@ -12044,6 +12049,15 @@ S.safe("dropWorseTools", S.dropWorseOwnedTools)
 end)
 end
 State.connections.autoEquipBestGear = RunService.Heartbeat:Connect(function()
+-- Checked unconditionally, BEFORE the mining-busy branch below: that branch
+-- returns early almost every tick during normal continuous farming (mining
+-- a rock takes time), which used to skip this entirely - only the manual
+-- Test button (calling the function directly) ever got past it.
+if GearEquip.enabled and GearEquip.aggressivePickup then
+task.spawn(function()
+S.safe("aggressivePickup", S.runAggressiveToolPickup)
+end)
+end
 if GearEquip.enabled and Autofarm.miningBusy and not GearEquip.busy then
 if tick() - lastToolTick >= 4 then
 lastToolTick = tick()
@@ -12057,11 +12071,6 @@ if not GearEquip.enabled or GearEquip.busy or Autofarm.miningBusy then
 return
 end
 maybeDropWorse()
-if GearEquip.aggressivePickup then
-task.spawn(function()
-S.safe("aggressivePickup", S.runAggressiveToolPickup)
-end)
-end
 local gap = (Autofarm.enabled and Autofarm.autoEquipBest) and 0.4 or 2
 if tick() - lastTick < gap then
 return
