@@ -32,7 +32,7 @@ placeId = 74507545904779,
 game = "Drill to Earth's Core",
 discord = "https://discord.gg/wQRybxxHdX",
 site = "https://klze-hub.pages.dev",
-version = "1.1.66",
+version = "1.1.67",
 obsidian = "https://raw.githubusercontent.com/deividcomsono/Obsidian/main/",
 }
 local Players = game:GetService("Players")
@@ -11866,45 +11866,6 @@ end)
 return best
 end
 
--- Moves the character gradually toward targetPos, at the same speed/height
--- the normal farm cruise uses, so a long trip takes real time instead of an
--- instant jump - like chests, which cruise there first and only snap for the
--- last few studs. Self-contained: does not touch Autofarm.origin/routeDir/
--- distance (the farm's own tween bookkeeping), so it cannot corrupt a
--- concurrent farm cycle even if one somehow started.
-function S.walkRootTowardPos(targetPos)
-local root = S.getRoot()
-if not root or typeof(targetPos) ~= "Vector3" then
-return false
-end
-local speed = math.clamp(tonumber(Autofarm.tweenSpeed) or 1500, 200, 4000)
-local flyY = S.getAutofarmFlyY() or root.Position.Y
-local from = root.Position
-local flatFrom = Vector3.new(from.X, flyY, from.Z)
-local flatTarget = Vector3.new(targetPos.X, flyY, targetPos.Z)
-local total = (Vector3.new(flatTarget.X, 0, flatTarget.Z) - Vector3.new(flatFrom.X, 0, flatFrom.Z)).Magnitude
-if total < 2 then
-return true
-end
-local duration = total / speed
-local t0 = os.clock()
-while GearEquip.aggressivePickup and Autofarm.enabled do
-root = S.getRoot()
-if not root then
-return false
-end
-local alpha = math.clamp((os.clock() - t0) / duration, 0, 1)
-local pos = flatFrom:Lerp(flatTarget, alpha)
-root.AssemblyLinearVelocity = Vector3.zero
-root.CFrame = CFrame.lookAt(pos, Vector3.new(flatTarget.X, pos.Y, flatTarget.Z))
-if alpha >= 1 then
-return true
-end
-task.wait()
-end
-return false
-end
-
 function S.runAggressiveToolPickup(verbose)
 local function stop(reason)
 if verbose then
@@ -11949,7 +11910,7 @@ if verbose then
 S.notify("Aggressive Pickup", "Target: " .. item.Name .. " - pausing farm", 4)
 end
 
-local farmYielded, walked, ok = false, false, false
+local farmYielded, ok = false, false
 local runOk, runErr = pcall(function()
 -- Give the farm's own tween loop one frame to notice and stop; it sets
 -- Autofarm.moving = false the instant it exits, so this is normally
@@ -11959,15 +11920,6 @@ while Autofarm.moving == true and tick() < waitUntil do
 task.wait(0.05)
 end
 farmYielded = Autofarm.moving ~= true
-
-walked = true
-local itemPos = S.getItemPosition(item)
-if itemPos and verbose then
-S.notify("Aggressive Pickup", "Walking to " .. item.Name .. "...", 4)
-end
-if itemPos then
-walked = S.walkRootTowardPos(itemPos)
-end
 
 Autofarm._aggressiveWalk = true
 if item.Parent then
@@ -11987,11 +11939,10 @@ end
 if verbose then
 S.notify(
 "Aggressive Pickup",
-("%s: %s (farm yielded: %s, walked: %s, last store: %s)"):format(
+("%s: %s (farm yielded: %s, last store: %s)"):format(
 item.Name,
 ok and "picked up" or "FAILED",
 tostring(farmYielded),
-tostring(walked),
 tostring(S._lastStore and S._lastStore.why or "n/a")
 ),
 8
