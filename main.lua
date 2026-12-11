@@ -32,7 +32,7 @@ placeId = 74507545904779,
 game = "Drill to Earth's Core",
 discord = "https://discord.gg/wQRybxxHdX",
 site = "https://klze-hub.pages.dev",
-version = "1.1.67",
+version = "1.1.68",
 obsidian = "https://raw.githubusercontent.com/deividcomsono/Obsidian/main/",
 }
 local Players = game:GetService("Players")
@@ -21705,6 +21705,11 @@ local setOpt = options.terra_gear_prefer_set
 if setOpt and type(setOpt.Value) == "string" and GEAR_SETS[setOpt.Value] then
 GearEquip.preferSet = setOpt.Value
 end
+local aggressive = toggles.terra_gear_aggressive_pickup
+if aggressive and aggressive.Value == true then
+GearEquip.aggressivePickup = true
+S.ensureAggressivePickupReady()
+end
 end
 function S.autosaveStart()
 if S._autosaveStarted then
@@ -23381,16 +23386,11 @@ GearEquip.triedAt = {}
 S.notify("Equip Best", "Set preference: " .. choice, 4)
 end,
 })
-FarmTab:CreateToggle({
-Name = "Aggressive Pickup (pauses farm run)",
-CurrentValue = GearEquip.aggressivePickup == true,
-Flag = "terra_gear_aggressive_pickup",
-Callback = function(value)
-GearEquip.aggressivePickup = value == true
-if value then
--- This toggle only checked GearEquip.enabled, it never turned it on
--- itself - so it silently did nothing unless "Auto Equip Best" was
--- ALSO separately switched on. Make it work standing alone.
+-- Shared by the toggle's own Callback AND autosaveReconcile (called again
+-- after a rejoin restores the toggle), so a session start can never end up
+-- with the checkbox showing ON while the underlying state never actually
+-- got enabled.
+function S.ensureAggressivePickupReady()
 if not GearEquip.enabled then
 GearEquip.categories = { "Pickaxe", "Sword" }
 GearEquip.enabled = true
@@ -23412,6 +23412,19 @@ if not hasSword then
 table.insert(GearEquip.categories, "Sword")
 end
 end
+end
+
+FarmTab:CreateToggle({
+Name = "Aggressive Pickup (pauses farm run)",
+CurrentValue = GearEquip.aggressivePickup == true,
+Flag = "terra_gear_aggressive_pickup",
+Callback = function(value)
+GearEquip.aggressivePickup = value == true
+if value then
+-- This toggle only checked GearEquip.enabled, it never turned it on
+-- itself - so it silently did nothing unless "Auto Equip Best" was
+-- ALSO separately switched on. Make it work standing alone.
+S.ensureAggressivePickupReady()
 else
 Autofarm._pickupBreak = false
 end
