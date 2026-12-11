@@ -32,7 +32,7 @@ placeId = 74507545904779,
 game = "Drill to Earth's Core",
 discord = "https://discord.gg/wQRybxxHdX",
 site = "https://klze-hub.pages.dev",
-version = "1.1.68",
+version = "1.1.69",
 obsidian = "https://raw.githubusercontent.com/deividcomsono/Obsidian/main/",
 }
 local Players = game:GetService("Players")
@@ -23391,10 +23391,7 @@ end,
 -- with the checkbox showing ON while the underlying state never actually
 -- got enabled.
 function S.ensureAggressivePickupReady()
-if not GearEquip.enabled then
-GearEquip.categories = { "Pickaxe", "Sword" }
-GearEquip.enabled = true
-elseif type(GearEquip.categories) ~= "table" then
+if type(GearEquip.categories) ~= "table" then
 GearEquip.categories = { "Pickaxe", "Sword" }
 else
 local hasPick, hasSword = false, false
@@ -23411,6 +23408,14 @@ end
 if not hasSword then
 table.insert(GearEquip.categories, "Sword")
 end
+end
+-- Setting GearEquip.enabled=true by hand does NOT start the background
+-- Heartbeat loop that actually calls this feature periodically - that loop
+-- only gets created inside S.setAutoEquipBestGear(true). Without it alive,
+-- there is no automatic trigger at all, only the manual Test button's
+-- direct call. Start it (or restart it) whenever it isn't already running.
+if not GearEquip.enabled or not State.connections.autoEquipBestGear then
+S.setAutoEquipBestGear(true)
 end
 end
 
