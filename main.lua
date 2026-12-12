@@ -32,7 +32,7 @@ placeId = 74507545904779,
 game = "Drill to Earth's Core",
 discord = "https://discord.gg/wQRybxxHdX",
 site = "https://klze-hub.pages.dev",
-version = "1.1.70",
+version = "1.1.71",
 obsidian = "https://raw.githubusercontent.com/deividcomsono/Obsidian/main/",
 }
 local Players = game:GetService("Players")
@@ -6634,7 +6634,14 @@ pcall(S.setDragTarget, top)
 if drag and attemptN > 1 then
 S.callService(drag, "Request", top)
 end
-task.wait(preWait)
+-- Keep re-asserting the position every tick for the whole wait, rather
+-- than setting it once and hoping nothing nudges the character (hover
+-- bob, physics, a stray force) before the Pickup call fires.
+local holdUntil = tick() + preWait
+while tick() < holdUntil do
+holdPosition()
+task.wait(0.03)
+end
 ok, success = S.callService(svc, "Pickup", top)
 task.wait(0.12)
 if drag and attemptN > 1 then
@@ -11393,9 +11400,13 @@ label = tostring(item.Name or "") .. tostring(item:GetAttribute("DisplayName") o
 end
 local bonus = S.gearSetBonus(label)
 if bonus > 0 then
-score += bonus * 100000
+return score + bonus * 100000
 end
-return score
+-- Strict: with a specific set chosen (King, Phoenix, ...), anything that
+-- is NOT part of that set is rejected outright rather than still competing
+-- on plain tier - selecting "King" means only King pieces ever get worn,
+-- never a higher-tier non-King item filling the gap.
+return -1
 end
 function S.getEquippedArmorPiece(slotKey)
 local char = LocalPlayer.Character
@@ -11685,13 +11696,23 @@ end
 end
 end)
 end)
+local skipped = 0
+if Autofarm.toolSkipUntil then
+local now = tick()
+for _, until_ in pairs(Autofarm.toolSkipUntil) do
+if now < until_ then
+skipped += 1
+end
+end
+end
 local last = S._lastStore
-return ("CarryInv:%s | world gear:%d%s | dungeon tagged:%d (gear:%d) | last store: %s"):format(
+return ("CarryInv:%s | world gear:%d%s | dungeon tagged:%d (gear:%d) | skipped:%d | last store: %s"):format(
 Services.CarryInventoryService and "yes" or "NO",
 count,
 nearest and (" nearest " .. nearest .. " @" .. math.floor(nearestDist)) or "",
 dungeonTagged,
 dungeonGear,
+skipped,
 last and ((last.ok and "ok " or "FAIL ") .. tostring(last.why) .. (last.dist and (" d=" .. last.dist) or "")) or "none"
 )
 end
@@ -11751,11 +11772,19 @@ GearEquip.ownedBusy = false
 return worn, found
 end
 function S.pickaxeScore(tool)
-local rank = S.tierFromKeys(S.normalizeGearToken(tool.Name), PICKAXE_TIER_KEYS) + S.gearSetBonus(tool.Name)
+local bonus = S.gearSetBonus(tool.Name)
+if GEAR_SETS[GearEquip.preferSet] ~= nil and bonus <= 0 then
+return -1
+end
+local rank = S.tierFromKeys(S.normalizeGearToken(tool.Name), PICKAXE_TIER_KEYS) + bonus
 return rank * 100000 + (tonumber(S.getToolDamage(tool)) or 0)
 end
 function S.swordScore(tool)
-local rank = S.tierFromKeys(S.normalizeGearToken(tool.Name), SWORD_TIER_KEYS) + S.gearSetBonus(tool.Name)
+local bonus = S.gearSetBonus(tool.Name)
+if GEAR_SETS[GearEquip.preferSet] ~= nil and bonus <= 0 then
+return -1
+end
+local rank = S.tierFromKeys(S.normalizeGearToken(tool.Name), SWORD_TIER_KEYS) + bonus
 return rank * 100000 + (tonumber(S.getToolDamageScore(tool)) or 0)
 end
 function S.runOwnedToolPass(force)
@@ -11853,7 +11882,7 @@ Autofarm.toolFailCount = Autofarm.toolFailCount or setmetatable({}, { __mode = "
 Autofarm.toolSkipUntil = Autofarm.toolSkipUntil or setmetatable({}, { __mode = "k" })
 local n = (Autofarm.toolFailCount[item] or 0) + 1
 Autofarm.toolFailCount[item] = n
-Autofarm.toolSkipUntil[item] = tick() + (n >= 2 and 120 or 10)
+Autofarm.toolSkipUntil[item] = tick() + (n >= 3 and 45 or 5)
 end
 
 function S.clearToolPickupFailure(item)
@@ -11933,10 +11962,11 @@ end
 if Autofarm._pickupBreak then
 return stop("already mid-pickup")
 end
-if not verbose and tick() - (GearEquip._aggressiveAt or 0) < 15 then
-return stop("on cooldown")
-end
-if not verbose and tick() - (GearEquip._aggressiveScanAt or 0) < 2 then
+-- Same refresh cadence as the Armor/gentle pass: 0.4s while actively
+-- farming with Equip Best on, 2s otherwise - not a separate, slower 15s
+-- "success cooldown" that made detection feel stale compared to armor.
+local gap = (Autofarm.enabled and Autofarm.autoEquipBest) and 0.4 or 2
+if not verbose and tick() - (GearEquip._aggressiveScanAt or 0) < gap then
 return stop("scan throttled")
 end
 GearEquip._aggressiveScanAt = tick()
@@ -23492,6 +23522,22 @@ local wasOn = GearEquip.aggressivePickup
 GearEquip.aggressivePickup = true
 S.runAggressiveToolPickup(true)
 GearEquip.aggressivePickup = wasOn
+end)
+end,
+})
+FarmTab:CreateButton({
+Name = "Clear Pickup Skip List",
+Callback = function()
+S.safe("clearPickupSkipList", function()
+local n = 0
+if Autofarm.toolSkipUntil then
+for _ in pairs(Autofarm.toolSkipUntil) do
+n += 1
+end
+end
+Autofarm.toolFailCount = setmetatable({}, { __mode = "k" })
+Autofarm.toolSkipUntil = setmetatable({}, { __mode = "k" })
+S.notify("Aggressive Pickup", "Cleared " .. n .. " skipped item(s)", 5)
 end)
 end,
 })
