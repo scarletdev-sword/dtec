@@ -32,7 +32,7 @@ placeId = 74507545904779,
 game = "Drill to Earth's Core",
 discord = "https://discord.gg/wQRybxxHdX",
 site = "https://klze-hub.pages.dev",
-version = "1.1.69",
+version = "1.1.70",
 obsidian = "https://raw.githubusercontent.com/deividcomsono/Obsidian/main/",
 }
 local Players = game:GetService("Players")
@@ -11550,6 +11550,9 @@ if CollectionService:HasTag(item, "ShopItem") then
 return false
 end
 local category = S.getGearItemCategory(item)
+if (category == "Pickaxe" or category == "Sword") and S.isToolPickupSkipped(item) then
+return false
+end
 local slot = category == "Armor" and S.getArmorSlotKey(item) or category
 if slot and GearEquip.triedAt[slot] and tick() - GearEquip.triedAt[slot] < 2.2 then
 return false
@@ -11645,6 +11648,13 @@ score = score,
 name = itemName,
 at = tick(),
 }
+end
+end
+if category == "Pickaxe" or category == "Sword" then
+if ok then
+S.clearToolPickupFailure(item)
+elseif item.Parent then
+S.noteToolPickupFailure(item)
 end
 end
 return ok
@@ -11831,6 +11841,35 @@ end
 -- (height-aware, retrying, farm-aware) as the regular pass - just without
 -- that pipeline's own "bail if the farm is driving" rule, since here we are
 -- the ones making the farm stop first.
+-- Mirrors the chest-lock skip pattern: a specific item that keeps failing
+-- (stuck geometry, server keeps refusing it, etc.) gets set aside for a
+-- while instead of being re-picked as "best" forever, which would otherwise
+-- block every OTHER reachable candidate from ever getting a turn.
+function S.noteToolPickupFailure(item)
+if not item then
+return
+end
+Autofarm.toolFailCount = Autofarm.toolFailCount or setmetatable({}, { __mode = "k" })
+Autofarm.toolSkipUntil = Autofarm.toolSkipUntil or setmetatable({}, { __mode = "k" })
+local n = (Autofarm.toolFailCount[item] or 0) + 1
+Autofarm.toolFailCount[item] = n
+Autofarm.toolSkipUntil[item] = tick() + (n >= 2 and 120 or 10)
+end
+
+function S.clearToolPickupFailure(item)
+if item and Autofarm.toolFailCount then
+Autofarm.toolFailCount[item] = nil
+end
+if item and Autofarm.toolSkipUntil then
+Autofarm.toolSkipUntil[item] = nil
+end
+end
+
+function S.isToolPickupSkipped(item)
+local until_ = Autofarm.toolSkipUntil and Autofarm.toolSkipUntil[item]
+return until_ ~= nil and tick() < until_
+end
+
 function S.findBestWorldToolCandidate()
 local root = S.getRoot()
 if not root then
@@ -11840,6 +11879,9 @@ local best, bestScore
 pcall(function()
 S.forEachWorldLootItem(function(item)
 if not S.shouldAutoEquipWorldItem(item) then
+return
+end
+if S.isToolPickupSkipped(item) then
 return
 end
 local category = S.getGearItemCategory(item)
@@ -11933,6 +11975,13 @@ end)
 Autofarm._aggressiveWalk = false
 Autofarm._pickupBreak = false
 GearEquip.busy = false
+if ok then
+S.clearToolPickupFailure(item)
+elseif item.Parent then
+-- Still sitting right where it was and we're not holding it: this
+-- attempt genuinely failed, not just "someone else got there first".
+S.noteToolPickupFailure(item)
+end
 if not runOk and verbose then
 S.notify("Aggressive Pickup", "Error: " .. tostring(runErr), 8)
 end
