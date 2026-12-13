@@ -32,7 +32,7 @@ placeId = 74507545904779,
 game = "Drill to Earth's Core",
 discord = "https://discord.gg/wQRybxxHdX",
 site = "https://klze-hub.pages.dev",
-version = "1.1.71",
+version = "1.1.72",
 obsidian = "https://raw.githubusercontent.com/deividcomsono/Obsidian/main/",
 }
 local Players = game:GetService("Players")
@@ -159,6 +159,9 @@ _touched = {},
 local Autofarm = {
 enabled = false,
 busy = false,
+streamBoost = false,
+lootSpots = { "Mineshaft" },
+_lootSpotPingAt = 0,
 segmentStuds = 400,
 mapStartMeters = 0,
 mapEndMeters = 100000,
@@ -12145,6 +12148,12 @@ task.spawn(function()
 S.safe("aggressivePickup", S.runAggressiveToolPickup)
 end)
 end
+if GearEquip.enabled and tick() - (Autofarm._lootSpotPingAt or 0) >= 20 then
+Autofarm._lootSpotPingAt = tick()
+task.spawn(function()
+S.safe("pingLootSpots", S.pingKnownLootSpots)
+end)
+end
 if GearEquip.enabled and Autofarm.miningBusy and not GearEquip.busy then
 if tick() - lastToolTick >= 4 then
 lastToolTick = tick()
@@ -14134,6 +14143,56 @@ LocalPlayer:RequestStreamAroundAsync(position, timeout)
 end
 end)
 return ok
+end
+
+-- There is no client-side way to render the ENTIRE map at once - Roblox's
+-- streaming system only loads regions near the player, and there's no
+-- public API to lift that for the whole world. OverrideStreamingRadii widens
+-- the player's OWN streaming bubble (a real, but RobloxSecurity-tagged API;
+-- some executors can't call it, and the engine is known to freeze briefly on
+-- extreme values, so this stays conservative and is opt-in).
+function S.setStreamingRadiusBoost(enabled)
+Autofarm.streamBoost = enabled == true
+pcall(function()
+if typeof(LocalPlayer.OverrideStreamingRadii) == "function" then
+if Autofarm.streamBoost then
+LocalPlayer:OverrideStreamingRadii(256, 1536)
+else
+LocalPlayer:OverrideStreamingRadii(0, 0) -- 0,0 restores the game's own defaults
+end
+end
+end)
+end
+
+-- Proactively pulls specific known locations (e.g. "Mineshaft") into
+-- streaming range even while the player is far away, so loot sitting there
+-- (like a King Pickaxe spawn) has a chance to exist on the client and be
+-- seen by the detection scan, instead of only streaming in once the player
+-- happens to walk close enough on their own.
+function S.pingKnownLootSpots()
+if type(Autofarm.lootSpots) ~= "table" or #Autofarm.lootSpots == 0 then
+return
+end
+for _, name in ipairs(Autofarm.lootSpots) do
+pcall(function()
+local inst = Workspace:FindFirstChild(name)
+if not inst then
+return
+end
+local pos
+if inst:IsA("Model") then
+pos = inst:GetPivot().Position
+elseif inst:IsA("BasePart") then
+pos = inst.Position
+else
+local part = inst:FindFirstChildWhichIsA("BasePart", true)
+pos = part and part.Position
+end
+if pos then
+S.requestStreamAround(pos, 1)
+end
+end)
+end
 end
 function S.getAutofarmSpeed()
 return math.clamp(Autofarm.tweenSpeed or 1500, 80, 4000)
@@ -23539,6 +23598,38 @@ Autofarm.toolFailCount = setmetatable({}, { __mode = "k" })
 Autofarm.toolSkipUntil = setmetatable({}, { __mode = "k" })
 S.notify("Aggressive Pickup", "Cleared " .. n .. " skipped item(s)", 5)
 end)
+end,
+})
+FarmTab:CreateParagraph({
+Title = "Loot Detection Range",
+Content = "Roblox only loads map regions near you (streaming) - there's no way to force the whole map to render at once. These two settings widen that bubble and proactively pull in specific known spots, like Mineshaft, so loot there can exist on your client before you arrive.",
+})
+FarmTab:CreateToggle({
+Name = "Boost Streaming Radius (experimental)",
+CurrentValue = Autofarm.streamBoost == true,
+Flag = "terra_stream_boost",
+Callback = function(value)
+S.safe("streamBoost", S.setStreamingRadiusBoost, value == true)
+S.notify("Streaming", value and "Boosted (uses more memory)" or "Restored to default", 4)
+end,
+})
+FarmTab:CreateInput({
+Name = "Loot Spots to Pre-Stream (comma separated)",
+PlaceholderText = "default: Mineshaft",
+RemoveTextAfterFocusLost = false,
+Flag = "terra_loot_spots",
+Callback = function(text)
+-- NOT S.parseCsvList: it lowercases everything, but Workspace:FindFirstChild
+-- is case-sensitive, so "Mineshaft" would otherwise become an un-findable
+-- "mineshaft".
+local named = {}
+for token in string.gmatch(tostring(text or ""), "[^,;\n]+") do
+local t = token:gsub("^%s+", ""):gsub("%s+$", "")
+if t ~= "" then
+named[#named + 1] = t
+end
+end
+Autofarm.lootSpots = #named > 0 and named or { "Mineshaft" }
 end,
 })
 FarmTab:CreateToggle({
