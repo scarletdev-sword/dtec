@@ -32,7 +32,7 @@ placeId = 74507545904779,
 game = "Drill to Earth's Core",
 discord = "https://discord.gg/wQRybxxHdX",
 site = "https://klze-hub.pages.dev",
-version = "1.1.72",
+version = "1.1.73",
 obsidian = "https://raw.githubusercontent.com/deividcomsono/Obsidian/main/",
 }
 local Players = game:GetService("Players")
@@ -161,6 +161,7 @@ enabled = false,
 busy = false,
 streamBoost = false,
 lootSpots = { "Mineshaft" },
+lootSpotPingGap = 20,
 _lootSpotPingAt = 0,
 segmentStuds = 400,
 mapStartMeters = 0,
@@ -12148,7 +12149,7 @@ task.spawn(function()
 S.safe("aggressivePickup", S.runAggressiveToolPickup)
 end)
 end
-if GearEquip.enabled and tick() - (Autofarm._lootSpotPingAt or 0) >= 20 then
+if GearEquip.enabled and tick() - (Autofarm._lootSpotPingAt or 0) >= (Autofarm.lootSpotPingGap or 20) then
 Autofarm._lootSpotPingAt = tick()
 task.spawn(function()
 S.safe("pingLootSpots", S.pingKnownLootSpots)
@@ -23630,6 +23631,16 @@ named[#named + 1] = t
 end
 end
 Autofarm.lootSpots = #named > 0 and named or { "Mineshaft" }
+end,
+})
+FarmTab:CreateSlider({
+Name = "Loot Spot Ping Interval (sec)",
+Range = { 5, 60 },
+Increment = 5,
+CurrentValue = Autofarm.lootSpotPingGap,
+Flag = "terra_loot_spot_gap",
+Callback = function(value)
+Autofarm.lootSpotPingGap = math.clamp(math.floor(value), 5, 60)
 end,
 })
 FarmTab:CreateToggle({
