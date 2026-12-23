@@ -1,0 +1,1146 @@
+{
+  "hive": {
+    "beetypes": false,
+    "bee": "3,8",
+    "mutas3": false,
+    "stoprjgifted": true,
+    "amount": 50,
+    "rjbeetypes": {
+      "Rage": true
+    },
+    "feedtype": "Bitterberry",
+    "neonberry": false,
+    "rjrarity": {
+      "Any Mythic": true
+    }
+  },
+  "misc": {
+    "mobiletoggle": true,
+    "console": true,
+    "bqbuyconf": {
+      "Smiley Sticker": [
+        false,
+        1
+      ],
+      "Bottle Cap": [
+        false,
+        0
+      ]
+    },
+    "followfieldblacklist": false,
+    "anonymous": true,
+    "follow": false,
+    "rolldouble": false,
+    "autorejoin2": false,
+    "bqbuy": false,
+    "bqdel2": false,
+    "realpot": false,
+    "farmmultiplefields": false,
+    "dapperslots": 1,
+    "custompatterns": false,
+    "bqdelconf": false
+  },
+  "combat": {
+    "mondochicktime": 15,
+    "killmondochick": true,
+    "crabmethod": "Tween",
+    "killkingbeetle": false,
+    "killcrab": false,
+    "babylove": true,
+    "donatevials": false,
+    "wlstingers": false,
+    "killScorpion": true,
+    "killtunnelbear": false,
+    "craboil": false,
+    "giftedvicious": false,
+    "killWerewolf": true,
+    "snail": false,
+    "windymax": 10,
+    "viciousmin": 1,
+    "killMantis": true,
+    "demonmask": false,
+    "lootmondo": true,
+    "killRhinoBeetle": true,
+    "killSpider": true,
+    "windymin": 1,
+    "killcommando": false,
+    "viciousmax": 10,
+    "stingers": false,
+    "starsaw": false,
+    "killwindy": false,
+    "commandomethod": "Tween",
+    "avoidmobs": true,
+    "commandoshell": false,
+    "killvicious": true,
+    "killAphid": true,
+    "commandohelp": false,
+    "dmwhitelist": false,
+    "mondopreptime": 20,
+    "mondoprep": false,
+    "killLadybug": true,
+    "wlstarsaw": false
+  },
+  "dispensers": {
+    "coconut": true,
+    "blueberry": true,
+    "royaljelly": true,
+    "treat": true,
+    "strawberry": true,
+    "robopass": true,
+    "glue": true,
+    "honey": true,
+    "antpass": true
+  },
+  "autoquest": {
+    "planters": false,
+    "feedbees": false,
+    "windshrine": false,
+    "rileybee": true,
+    "ragetokens": true,
+    "gummybear": false,
+    "buckobee": true,
+    "treats": false,
+    "enabled": true,
+    "memorymatch": true,
+    "onett": true,
+    "beebear": false,
+    "blackbear2": false,
+    "pollen": true,
+    "sciencebear": true,
+    "puffshrooms": true,
+    "oldtool": false,
+    "goomethod": "Gumdrops",
+    "levelbees": false,
+    "sharebeans": false,
+    "pandabear": true,
+    "bestwhitefield": "Spider Field",
+    "bestredfield": "Rose Field",
+    "toys": false,
+    "claim2": {
+      "Science Bear": true,
+      "Polar Bear": true,
+      "Bucko Bee": true,
+      "Black Bear": true,
+      "Spirit Bear": true,
+      "Panda Bear": true,
+      "Onett": true,
+      "Mother Bear": true,
+      "Brown Bear": false,
+      "Honey Bee": false
+    },
+    "tools": false,
+    "brownbear": false,
+    "ants": true,
+    "blackbear": true,
+    "dapperbear": false,
+    "dupedtokens": true,
+    "mobs": true,
+    "blooms": true,
+    "rj": false,
+    "honeybee": false,
+    "allowedplanters": false,
+    "craft": false,
+    "goo": false,
+    "xmas": false,
+    "bestbluefield": "Pine Tree Forest",
+    "stickbug": false,
+    "motherbear": true,
+    "spiritbear": true,
+    "rjbl": false,
+    "polarbear": true
+  },
+  "face": {
+    "balloons": false,
+    "blooms": false,
+    "bubbles": true,
+    "refresh": false,
+    "shiftlock": false,
+    "gballoons": false,
+    "gbubbles": true,
+    "fires": false,
+    "sldirection": "South",
+    "center": false,
+    "method": "Shift Lock"
+  },
+  "convert": {
+    "standInPreciseAt": 75,
+    "convertHiveBalloon": true,
+    "instantType": {
+      "Whirligig": true,
+      "Micro Converter": true
+    },
+    "convertHoneyAt": 100,
+    "coconutAt": 1,
+    "convertHoney": true,
+    "resetWhenConverting": false,
+    "convert6xBubbleBloat": false,
+    "festivegift": false,
+    "autoHoneyMask": false,
+    "alwaysConvertBalloon": false,
+    "timeToWait": 1,
+    "coconut": false,
+    "waitBeforeConverting": false,
+    "standInPrecise": true,
+    "useEnzymesBalloon": false,
+    "convertField": false,
+    "convertHiveBalloonAt": 30,
+    "defaultMask": "Gummy Mask",
+    "instantToggle": false
+  },
+  "boosters": {
+    "min": 1,
+    "wanted": 1,
+    "required": false,
+    "enabled2": true,
+    "allowed": {
+      "Field Booster": true
+    },
+    "fieldsblacklist": {
+      "Pumpkin Patch": true,
+      "Bamboo Field": false,
+      "Cactus Field": true,
+      "Spider Field": true,
+      "Stump Field": true,
+      "Strawberry Field": true,
+      "Mushroom Field": true,
+      "Sunflower Field": true,
+      "Dandelion Field": true,
+      "Blue Flower Field": false,
+      "Clover Field": true,
+      "Rose Field": true,
+      "Pineapple Patch": true,
+      "Pine Tree Forest": false,
+      "Pepper Patch": true
+    }
+  },
+  "vars": {
+    "walkspeedenabled": true,
+    "movement": "Tween",
+    "cannon": false,
+    "tweenspeed": 12,
+    "walkspeed": 90,
+    "jumpshortcuts": false,
+    "walkspeed2": 1.5,
+    "walkdynamic": false
+  },
+  "sprouts": {
+    "enabled": true,
+    "plant": false,
+    "plantday": false,
+    "collect": true,
+    "amount": false,
+    "fieldsblacklist": [],
+    "rarity3": [],
+    "left": 0,
+    "plantnight": false
+  },
+  "stickbug": {
+    "enabled": false,
+    "loot": true,
+    "totem": true,
+    "maintain": false,
+    "circle": true,
+    "tickets": false,
+    "spawn": true
+  },
+  "amulet": {
+    "ant": false,
+    "rbc3": false,
+    "kb3": "Bronze",
+    "rbc4": false,
+    "ant4": {
+      "P2": {
+        "+% Critical Power": [
+          true,
+          false,
+          0.35
+        ],
+        "+ Bee Attack": [
+          true,
+          false,
+          1
+        ],
+        "+% Critical Chance": [
+          true,
+          false,
+          0.02
+        ]
+      },
+      "P3": {
+        "+% Blue Pollen": [
+          true,
+          false,
+          0.2
+        ],
+        "+% Red Pollen": [
+          true,
+          false,
+          0.2
+        ]
+      },
+      "P1": {
+        "+% Convert Rate": [
+          true,
+          false,
+          0.9
+        ]
+      }
+    },
+    "sb3": "Bronze",
+    "kb2": false,
+    "star3": "Bronze",
+    "sb4": {
+      "P2": [],
+      "P3": [],
+      "P4": [],
+      "P1": []
+    },
+    "sb": true,
+    "snail4": false,
+    "rbc": false,
+    "sb2": false,
+    "moon4": false,
+    "kb4": {
+      "P2": [],
+      "P3": [],
+      "P1": {
+        "+% Convert Rate": [
+          false,
+          false,
+          0.44
+        ]
+      }
+    },
+    "rbc2": false,
+    "ant2": false,
+    "snail": false,
+    "ant3": "Supreme",
+    "snail2": false,
+    "star4": {
+      "P1": []
+    },
+    "kb": true,
+    "snail3": false
+  },
+  "memorymatch": {
+    "night": false,
+    "basic": false,
+    "mega": false,
+    "extreme": true,
+    "blacklist": false
+  },
+  "rbc": {
+    "passcooldown": 0,
+    "rerollmin": 10,
+    "upgrades": [],
+    "mask": false,
+    "rerollquests": false,
+    "redtool": "Dark Scythe",
+    "bluemask": "Diamond Mask",
+    "cogconvert": true,
+    "cogupgrades": false,
+    "rerollupgrades": false,
+    "materialsenabled": false,
+    "buypass": false,
+    "whitemask": "GummyMask",
+    "trackmobs": false,
+    "preset": "Blue",
+    "disableroundend": false,
+    "maskround": 5,
+    "homepage": false,
+    "stoproundend": false,
+    "whitetool": "Gummyballer",
+    "highestcogmax": 10,
+    "maxround": 15,
+    "highestcog": false,
+    "precise": false,
+    "rerollbees": false,
+    "bestwhitefield": "Pumpkin Patch",
+    "bestredfield": "Rose Field",
+    "bestbluefield": "Pine Tree Forest",
+    "buydrives": {
+      "Glitched": true,
+      "Red": true,
+      "Blue": true,
+      "White": true
+    },
+    "rerollbeesmax": 2,
+    "tool": false,
+    "goldcogmowers": false,
+    "homepagemin": 1,
+    "precisemin": 5,
+    "enabled": false,
+    "toolround": 4,
+    "upgradesenabled": false,
+    "materials": false,
+    "rerollupgmax": 2,
+    "goomethod": "Gumdrops",
+    "redmask": "Demon Mask",
+    "usedrives": {
+      "Glitched": true,
+      "Red": true,
+      "Blue": true,
+      "White": true
+    },
+    "bluetool": "Tide Popper"
+  },
+  "beesmas": [],
+  "detected": [],
+  "antilag": {
+    "stations": false,
+    "precise": true,
+    "balloons": true,
+    "flowers": false,
+    "norender": false,
+    "bssui": false,
+    "dupedtokens": false,
+    "tokens": false,
+    "main": true,
+    "textures": true,
+    "bees": false,
+    "decorations": true,
+    "particles": true,
+    "players": false
+  },
+  "toys": {
+    "windshrine": false,
+    "conversions": 2,
+    "stickerprinter": false,
+    "stackselect": false,
+    "enabled": true,
+    "sproutsummoner": false,
+    "meteor": false,
+    "route": [
+      {
+        "Type": "Purchase",
+        "Data": [
+          "Backpack"
+        ],
+        "Craft": true
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "Magnet"
+        ],
+        "Craft": true
+      },
+      {
+        "Type": "Bees",
+        "Data": 5
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "Canister"
+        ],
+        "Craft": true
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "Vacuum"
+        ],
+        "Craft": true
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "Basic Boots"
+        ],
+        "Craft": true
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "Belt Pocket"
+        ],
+        "Craft": true
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "Helmet"
+        ],
+        "Craft": true
+      },
+      {
+        "Type": "Bees",
+        "Data": 10
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "Super-Scooper"
+        ],
+        "Craft": true
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "Compressor"
+        ],
+        "Craft": true
+      },
+      {
+        "Type": "Bees",
+        "Data": 15
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "Electro-Magnet"
+        ],
+        "Craft": true
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "Port-O-Hive"
+        ],
+        "Craft": true
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "Honey Dipper"
+        ],
+        "Craft": true
+      },
+      {
+        "Type": "Bees",
+        "Data": 20
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "Basic Sprinkler"
+        ],
+        "Craft": true
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "Propeller Hat"
+        ],
+        "Craft": true
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "Bubble Wand"
+        ],
+        "Craft": true
+      },
+      {
+        "Type": "Bees",
+        "Data": 25
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "Glider"
+        ],
+        "Craft": true
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "Blue Port-O-Hive"
+        ],
+        "Craft": true
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "CandyPlanter"
+        ],
+        "Craft": false
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "Beekeeper's Mask"
+        ],
+        "Craft": true
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "Beekeeper's Boots"
+        ],
+        "Craft": true
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "Mondo Belt Bag"
+        ],
+        "Craft": true
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "Elite Blue Guard"
+        ],
+        "Craft": true
+      },
+      {
+        "Type": "Bees",
+        "Data": 30
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "Elite Red Guard"
+        ],
+        "Craft": true
+      },
+      {
+        "Type": "Bees",
+        "Data": 33
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "Silver Soakers"
+        ],
+        "Craft": true
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "Porcelain Dipper"
+        ],
+        "Craft": true
+      },
+      {
+        "Type": "Bees",
+        "Data": 34
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "Porcelain Port-O-Hive"
+        ],
+        "Craft": true
+      },
+      {
+        "Type": "Bees",
+        "Data": 35
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "Bubble Mask"
+        ],
+        "Craft": true
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "Blue ClayPlanter"
+        ],
+        "Craft": false
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "Cobalt Guard"
+        ],
+        "Craft": true
+      },
+      {
+        "Type": "Bees",
+        "Data": 40
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "Red ClayPlanter"
+        ],
+        "Craft": false
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "Golden Gushers"
+        ],
+        "Craft": true
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "Diamond Mask"
+        ],
+        "Craft": true
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "TackyPlanter"
+        ],
+        "Craft": false
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "Petal Belt"
+        ],
+        "Craft": true
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "Crimson Guard"
+        ],
+        "Craft": true
+      },
+      {
+        "Type": "Bees",
+        "Data": 45
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "Diamond Drenchers"
+        ],
+        "Craft": true
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "Coconut Canister"
+        ],
+        "Craft": true
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "Coconut Clogs"
+        ],
+        "Craft": true
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "PesticidePlanter"
+        ],
+        "Craft": false
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "Petal Wand"
+        ],
+        "Craft": true
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "The Supreme Saturator"
+        ],
+        "Craft": true
+      },
+      {
+        "Type": "Bees",
+        "Data": 50
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "HydroponicPlanter"
+        ],
+        "Craft": false
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "PetalPlanter"
+        ],
+        "Craft": false
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "Tide Popper"
+        ],
+        "Craft": true
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "Heat-TreatedPlanter"
+        ],
+        "Craft": false
+      },
+      {
+        "Type": "Purchase",
+        "Data": [
+          "Coconut Belt"
+        ],
+        "Craft": true
+      }
+    ],
+    "hiddenstickers": false,
+    "discardselect": false,
+    "stickerstacker": false,
+    "intwhitelist": false,
+    "wealthclock": true,
+    "prog": true,
+    "farmwinds": false,
+    "shrineamount": 1,
+    "interrupt": true,
+    "stackmethod": "Stickers",
+    "materials2": {},
+    "printereggs": false,
+    "discardstickers": false,
+    "windsblacklist": {
+      "Bamboo Field": true,
+      "Pineapple Patch": true,
+      "Cactus Field": true,
+      "Clover Field": true,
+      "Pine Tree Forest": true,
+      "Coconut Field": true,
+      "Spider Field": true,
+      "Stump Field": true,
+      "Strawberry Field": true,
+      "Mushroom Field": true,
+      "Rose Field": true,
+      "Dandelion Field": true,
+      "Blue Flower Field": true,
+      "Sunflower Field": true,
+      "Pumpkin Patch": true,
+      "Pepper Patch": true
+    },
+    "materials": false,
+    "nectarcondenser": false,
+    "honeystorm": false,
+    "nectars": false,
+    "progblender": true,
+    "shrineitem": ""
+  },
+  "ant": {
+    "enabled": false,
+    "antpass": false
+  },
+  "planters": {
+    "manual": {
+      "farmfield": false,
+      "planter3": {
+        "harvestatpercentage": true,
+        "plant": true,
+        "ignoresmoking": false,
+        "lastfield": "Rose Field",
+        "field2": "Rose Field",
+        "field1": "Pepper Patch",
+        "harvest": true,
+        "harvestat": 100,
+        "planter": "Red Clay Planter",
+        "field4": "None",
+        "field3": "Strawberry Field",
+        "harvestaftertime": false,
+        "timetoharvest": 4
+      },
+      "planter2": {
+        "harvestatpercentage": true,
+        "plant": true,
+        "ignoresmoking": false,
+        "lastfield": "Pine Tree Forest",
+        "field2": "Bamboo Field",
+        "field1": "Pine Tree Forest",
+        "harvest": true,
+        "harvestat": 100,
+        "planter": "Blue Clay Planter",
+        "field4": "Blue Flower Field",
+        "field3": "Pine Tree Forest",
+        "harvestaftertime": false,
+        "timetoharvest": 4
+      },
+      "planter1": {
+        "harvestatpercentage": true,
+        "plant": true,
+        "ignoresmoking": false,
+        "lastfield": "Stump Field",
+        "field2": "Stump Field",
+        "field1": "Stump Field",
+        "harvest": true,
+        "harvestat": 100,
+        "planter": "Candy Planter",
+        "field4": "Pineapple Patch",
+        "field3": "Cactus Field",
+        "harvestaftertime": false,
+        "timetoharvest": 2
+      }
+    },
+    "method": "Cycles",
+    "cycles": {
+      "cycle2": {
+        "planter2": {
+          "planter": "None",
+          "field": "Dandelion Field"
+        },
+        "planter1": {
+          "planter": "None",
+          "field": "Dandelion Field"
+        },
+        "harvestat": 100,
+        "ignoresmoking": false,
+        "harvestatpercentage": true,
+        "planter3": {
+          "planter": "None",
+          "field": "Dandelion Field"
+        },
+        "harvestaftertime": false,
+        "timetoharvest": 2
+      },
+      "cycle4": {
+        "planter2": {
+          "planter": "None",
+          "field": "Dandelion Field"
+        },
+        "planter1": {
+          "planter": "None",
+          "field": "Dandelion Field"
+        },
+        "harvestat": 100,
+        "ignoresmoking": false,
+        "harvestatpercentage": true,
+        "planter3": {
+          "planter": "None",
+          "field": "Dandelion Field"
+        },
+        "harvestaftertime": false,
+        "timetoharvest": 2
+      },
+      "cycle1": {
+        "planter2": {
+          "planter": "Blue Clay Planter",
+          "field": "Pine Tree Forest"
+        },
+        "planter1": {
+          "planter": "Red Clay Planter",
+          "field": "Strawberry Field"
+        },
+        "harvestat": 100,
+        "ignoresmoking": false,
+        "harvestatpercentage": true,
+        "planter3": {
+          "planter": "Tacky Planter",
+          "field": "Pineapple Patch"
+        },
+        "harvestaftertime": false,
+        "timetoharvest": 2
+      },
+      "started": false,
+      "lastcycle": false,
+      "cycle3": {
+        "planter2": {
+          "planter": "None",
+          "field": "Dandelion Field"
+        },
+        "planter1": {
+          "planter": "None",
+          "field": "DandelionField"
+        },
+        "harvestat": 100,
+        "ignoresmoking": false,
+        "harvestatpercentage": true,
+        "planter3": {
+          "planter": "None",
+          "field": "Dandelion Field"
+        },
+        "harvestaftertime": false,
+        "timetoharvest": 2
+      },
+      "cycle5": {
+        "planter2": {
+          "planter": "None",
+          "field": "Dandelion Field"
+        },
+        "planter1": {
+          "planter": "None",
+          "field": "Dandelion Field"
+        },
+        "harvestat": 100,
+        "ignoresmoking": false,
+        "harvestatpercentage": true,
+        "planter3": {
+          "planter": "None",
+          "field": "Dandelion Field"
+        },
+        "harvestaftertime": false,
+        "timetoharvest": 2
+      }
+    },
+    "rewards": {
+      "enabled": false,
+      "swirledwax": false,
+      "causticwaxp": {
+        "Candy Planter": true,
+        "Blue Clay Planter": true,
+        "Red Clay Planter": true
+      },
+      "smoothie": false,
+      "causticwax": false,
+      "swirledwaxp": {
+        "Candy Planter": true,
+        "Blue Clay Planter": true,
+        "Red Clay Planter": true
+      }
+    },
+    "enabled": false,
+    "nectar": {
+      "satisfying": true,
+      "ignoresmoking": false,
+      "invigoratinglastfield": "",
+      "motivating": true,
+      "motivatingp": 2,
+      "comfortingp": 1,
+      "invigorating": true,
+      "comforting": true,
+      "harvestat": 100,
+      "invigoratingmin2": 10,
+      "satisfyinglastfield": "",
+      "comfortinglastfield": "Bamboo Field",
+      "harvestaftertime": false,
+      "timetoharvest": 1,
+      "farmfield": false,
+      "harvestatpercentage": true,
+      "blacklistedfields": [],
+      "ignorefielddeg": false,
+      "satisfyingmin2": 18,
+      "preset": "Custom",
+      "motivatingmin2": 18,
+      "invigoratingp": 5,
+      "refreshing": true,
+      "refreshinglastfield": "",
+      "satisfyingp": 3,
+      "refreshingmin2": 15,
+      "motivatinglastfield": "Mushroom Field",
+      "refreshingp": 4,
+      "comfortingmin2": 18,
+      "allowedplanters": {
+        "Tacky Planter": true,
+        "Pesticide Planter": true,
+        "Blue Clay Planter": true,
+        "Red Clay Planter": true
+      }
+    }
+  },
+  "webhook": [],
+  "autofarm": {
+    "patternblacklist": false,
+    "smileytime": 0,
+    "farmshowers": true,
+    "badgebl": false,
+    "farmfires": false,
+    "farmbadges": false,
+    "guidingfieldblacklist": false,
+    "enabled": true,
+    "autosprinkler": true,
+    "farmcoconuts": false,
+    "farmprecisemark": false,
+    "farmblooms": true,
+    "patternstart": "Center",
+    "scorchingscore": 0,
+    "farmfireflies": true,
+    "badgep": "Lowest Level",
+    "autopopstar": true,
+    "badgesclaim": true,
+    "farmprecise": false,
+    "farmtriangulate": false,
+    "autoscorchingstar": true,
+    "farmdupedtokens": true,
+    "pattern": "CornerXSnake",
+    "dupedtokens": {
+      "Tornado": true,
+      "Honey Mark": true,
+      "Haste": true,
+      "Focus": true,
+      "Fuzz Bombs": true,
+      "Inflate Balloon": true,
+      "Inferno": true,
+      "Triangulate": true,
+      "Festive Gift": true,
+      "Red Boost": true,
+      "Baby Love": true,
+      "Pollen Haze": true,
+      "Pollen Mark": true,
+      "Mark Surge": true,
+      "Blue Boost": true,
+      "Flame Fuel": true,
+      "Surprise Party": true,
+      "Summon Frog": true,
+      "Melody": true,
+      "Target Practice": true
+    },
+    "prioritytokens": {
+      "Sunflower Seed": true,
+      "Coconut": true,
+      "Honey Mark": true,
+      "Blue Boost": true,
+      "Festive Gift": true,
+      "Tornado": true,
+      "Focus": true,
+      "Fuzz Bombs": true,
+      "Summon Frog": true,
+      "Inflate Balloon": true,
+      "Inferno": true,
+      "Gingerbread Bear": true,
+      "Neonberry": true,
+      "Triangulate": true,
+      "Pineapple": true,
+      "Flame Fuel": true,
+      "Red Boost": true,
+      "Baby Love": true,
+      "Blueberry": true,
+      "Pollen Haze": true,
+      "Mark Surge": true,
+      "Pollen Mark": true,
+      "Strawberry": true,
+      "Surprise Party": true,
+      "Bitterberry": true,
+      "Melody": true,
+      "Target Practice": true
+    },
+    "farmpetals": true,
+    "farmfuzzbombs": true,
+    "farmcombococonuts": false,
+    "farmleaves": true,
+    "farmbubbles": true,
+    "autogummystar": false,
+    "combofield": false,
+    "ignorehoneytokens": false,
+    "field3": "None",
+    "farmballoons2": true,
+    "sprinklerpos": "Center",
+    "farmposition": "Center",
+    "farmmarks": true,
+    "farmpuppyball": false,
+    "autoxflame": true,
+    "field1": "Pine Tree Forest",
+    "field2": "None",
+    "farmmeteorshowers": true,
+    "farmclouds": true,
+    "fieldinterval": 10,
+    "trackprecise": false,
+    "autoguidingstar": true,
+    "comboamount": 20,
+    "farmposenabled": false,
+    "patternenabled": false,
+    "autodig": true,
+    "precisemin": 0
+  },
+  "puffshrooms": {
+    "enabled": false,
+    "rarity": "Common",
+    "max": 8,
+    "maintain": false,
+    "highlvlpriority": false,
+    "mintime": 18,
+    "blacklistedfields": [],
+    "min": 1,
+    "priorityfields": false
+  }
+}
