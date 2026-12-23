@@ -72,3 +72,5 @@ if not g.__fcdShim then
     end))
     installed = true
 end
+
+return installed and "installed" or "already installed"
