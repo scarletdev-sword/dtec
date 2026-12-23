@@ -1,0 +1,190 @@
+[
+  {
+    "Type": "Codes",
+    "Data": [
+      "Roof",
+      "nectar",
+      "crawlers",
+      "connoisseur",
+      "bopmaster",
+      "38217",
+      "beesbuzz123",
+      "fourtunate",
+      "wax"
+    ]
+  },
+  {
+    "Type": "Event Bee",
+    "Data": [
+      "Vicious",
+      "Tabby",
+      "Photon",
+      "Gummy",
+      "Festive",
+      "Crimson"
+    ]
+  },
+  {
+    "Type": "Field",
+    "Data": [
+      "Blue Flower Field"
+    ]
+  },
+  {
+    "Type": "Purchase",
+    "Data": [
+      "Basic Sprinkler",
+      "PlasticPlanter",
+      "Clippers",
+      "Canister",
+      "Belt Pocket",
+      "Basic Boots",
+      "Helmet"
+    ],
+    "Craft": true
+  },
+  {
+    "Type": "Bees",
+    "Data": 10
+  },
+  {
+    "Type": "Field",
+    "Data": [
+      "Bamboo Field"
+    ]
+  },
+  {
+    "Type": "Purchase",
+    "Data": [
+      "Vacuum",
+      "Super-Scooper",
+      "Compressor"
+    ],
+    "Craft": true
+  },
+  {
+    "Type": "Bees",
+    "Data": 15
+  },
+  {
+    "Type": "Purchase",
+    "Data": [
+      "Electro-Magnet",
+      "Silver Soakers",
+      "Elite Barrel",
+      "Brave Guard",
+      "Beekeeper's Mask",
+      "Blue ClayPlanter"
+    ],
+    "Craft": true
+  },
+  {
+    "Type": "Bees",
+    "Data": 20
+  },
+  {
+    "Type": "Field",
+    "Data": [
+      "Pine Tree Forest",
+      "Bamboo Field"
+    ]
+  },
+  {
+    "Type": "Purchase",
+    "Data": [
+      "Bubble Wand",
+      "Port-O-Hive",
+      "Beekeeper's Boots",
+      "Mondo Belt Bag"
+    ],
+    "Craft": true
+  },
+  {
+    "Type": "Bees",
+    "Data": 25
+  },
+  {
+    "Type": "Purchase",
+    "Data": [
+      "Golden Gushers",
+      "Elite Blue Guard",
+      "Bubble Mask",
+      "PesticidePlanter"
+    ],
+    "Craft": true
+  },
+  {
+    "Type": "Bees",
+    "Data": 30
+  },
+  {
+    "Type": "Bees",
+    "Data": 35
+  },
+  {
+    "Type": "Codes",
+    "Data": [
+      "15MMembers",
+      "ThreeBeeVee"
+    ],
+    "Bees": 35
+  },
+  {
+    "Type": "Purchase",
+    "Data": [
+      "Golden Rake",
+      "Blue Port-O-Hive",
+      "Coconut Belt"
+    ],
+    "Craft": true
+  },
+  {
+    "Type": "Purchase",
+    "Data": [
+      "Diamond Drenchers",
+      "HydroponicPlanter",
+      "Coconut Clogs"
+    ],
+    "Craft": true
+  },
+  {
+    "Type": "Bees",
+    "Data": 40
+  },
+  {
+    "Type": "Purchase",
+    "Data": [
+      "Porcelain Dipper",
+      "Petal Belt",
+      "PetalPlanter"
+    ],
+    "Craft": true
+  },
+  {
+    "Type": "Bees",
+    "Data": 45
+  },
+  {
+    "Type": "Purchase",
+    "Data": [
+      "Diamond Mask",
+      "The Supreme Saturator",
+      "Porcelain Port-O-Hive",
+      "Gummy Boots"
+    ],
+    "Craft": true
+  },
+  {
+    "Type": "Bees",
+    "Data": 50
+  },
+  {
+    "Type": "Purchase",
+    "Data": [
+      "Tide Popper",
+      "Cobalt Guard",
+      "PlentyPlanter"
+    ],
+    "Craft": true
+  }
+]
