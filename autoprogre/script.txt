@@ -1,0 +1,81 @@
+task.wait(5)
+loadstring(game:HttpGet("https://raw.githubusercontent.com/Chris12089/atlasbss/main/script.lua"))()
+
+task.wait(10)
+
+local g = getgenv()
+local installed = false
+
+local function isHivePack(action, args)
+    return action == "Purchase" and type(args) == "table" and args.Category == "HiveSlot" and args.Type ~= "Hive Slot"
+end
+
+local function fixedCopy(args)
+    local copy = {}
+    for k, v in pairs(args) do
+        copy[k] = v
+    end
+    copy.Type = "Hive Slot"
+    return copy
+end
+
+if not g.__hiveSlotFixV2Namecall then
+    g.__hiveSlotFixV2Namecall = true
+    g.__hiveSlotFixV2NamecallCount = 0
+    local oldNamecall
+    local ok, ret = pcall(function()
+        return hookmetamethod(game, "__namecall", newcclosure(function(self, ...)
+            local methodOk = true
+            if type(getnamecallmethod) == "function" then
+                local okm, m = pcall(getnamecallmethod)
+                methodOk = okm and (m == "InvokeServer" or m == "FireServer")
+            end
+            if methodOk and typeof(self) == "Instance" and self.Name == "ItemPackageEvent" then
+                local a = table.pack(...)
+                if a.n >= 2 and isHivePack(a[1], a[2]) then
+                    g.__hiveSlotFixV2NamecallCount = (g.__hiveSlotFixV2NamecallCount or 0) + 1
+                    a[2] = fixedCopy(a[2])
+                    return oldNamecall(self, table.unpack(a, 1, a.n))
+                end
+            end
+            return oldNamecall(self, ...)
+        end))
+    end)
+    if ok then
+        oldNamecall = ret
+        installed = true
+    else
+        warn("[hiveslot] namecall hook failed:", ret)
+    end
+end
+
+if not g.__hiveSlotFixV2Proto and not g.__hiveSlotTypeShim2 then
+    g.__hiveSlotFixV2Proto = true
+    g.__hiveSlotFixV2ProtoCount = 0
+    local hooked
+    local ok, err = pcall(function()
+        hooked = hookfunction(Instance.new("RemoteFunction").InvokeServer, newcclosure(function(self, action, args, ...)
+            if typeof(self) == "Instance" and self.Name == "ItemPackageEvent" and isHivePack(action, args) then
+                g.__hiveSlotFixV2ProtoCount = (g.__hiveSlotFixV2ProtoCount or 0) + 1
+                args = fixedCopy(args)
+            end
+            return hooked(self, action, args, ...)
+        end))
+    end)
+    if ok then
+        installed = true
+    else
+        warn("[hiveslot] prototype hook failed:", err)
+    end
+end
+
+if not g.__fcdShim then
+    g.__fcdShim = true
+    local old
+    old = hookfunction(fireclickdetector, newcclosure(function(cd, distance, event, ...)
+        return old(cd, distance, type(event) == "string" and event or "MouseClick", ...)
+    end))
+    installed = true
+end
+
+return installed and "installed" or "already installed"
