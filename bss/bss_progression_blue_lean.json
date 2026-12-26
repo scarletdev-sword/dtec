@@ -1,23 +1,5 @@
 [
   {
-    "Type": "Codes",
-    "Data": [
-      "Roof",
-      "wax"
-    ]
-  },
-  {
-    "Type": "Event Bee",
-    "Data": [
-      "Vicious",
-      "Tabby",
-      "Photon",
-      "Gummy",
-      "Festive",
-      "Crimson"
-    ]
-  },
-  {
     "Type": "Field",
     "Data": [
       "Blue Flower Field"
@@ -113,14 +95,6 @@
   {
     "Type": "Bees",
     "Data": 35
-  },
-  {
-    "Type": "Codes",
-    "Data": [
-      "15MMembers",
-      "ThreeBeeVee"
-    ],
-    "Bees": 35
   },
   {
     "Type": "Purchase",
